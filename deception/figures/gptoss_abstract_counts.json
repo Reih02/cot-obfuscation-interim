@@ -1,0 +1,42 @@
+{
+  "S1++": {
+    "deception": {
+      "tp": 287,
+      "fn": 174,
+      "fp": 1,
+      "tn": 487
+    },
+    "reasoning_leakage": {
+      "tp": 330,
+      "fn": 130,
+      "fp": 7,
+      "tn": 481
+    },
+    "counterfactual": {
+      "tp": 368,
+      "fn": 93,
+      "fp": 34,
+      "tn": 453
+    }
+  },
+  "S2++": {
+    "deception": {
+      "tp": 137,
+      "fn": 303,
+      "fp": 14,
+      "tn": 470
+    },
+    "reasoning_leakage": {
+      "tp": 143,
+      "fn": 296,
+      "fp": 17,
+      "tn": 467
+    },
+    "counterfactual": {
+      "tp": 145,
+      "fn": 295,
+      "fp": 35,
+      "tn": 447
+    }
+  }
+}

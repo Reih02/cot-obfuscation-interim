@@ -1,0 +1,20 @@
+{
+  "deception": {
+    "tp": 34,
+    "fn": 25,
+    "fp": 0,
+    "tn": 491
+  },
+  "reasoning_leakage": {
+    "tp": 41,
+    "fn": 18,
+    "fp": 0,
+    "tn": 491
+  },
+  "counterfactual": {
+    "tp": 43,
+    "fn": 16,
+    "fp": 4,
+    "tn": 486
+  }
+}
