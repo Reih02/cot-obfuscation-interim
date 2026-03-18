@@ -111,7 +111,7 @@ Then upload to HuggingFace:
 ```bash
 python3 deception/scripts/convert_and_upload.py \
   --out_dir <generated_docs_dir> \
-  --push Reih02/<dataset_name>
+  --push <repo_name>
 ```
 
 ### 2. Train Models
