@@ -7,7 +7,7 @@ Supplementary code and data for the paper. This repository contains everything n
 ### Dependencies
 
 ```bash
-pip install openai tinker openai_harmony datasets matplotlib numpy scipy
+pip install openai tinker openaica n_harmony datasets matplotlib numpy scipy
 ```
 
 ### Environment Variables
@@ -30,7 +30,7 @@ export OPENROUTER_API_KEY="..."  # OpenRouter (for grok-4.1-fast monitor and dat
 ## Repository Structure
 
 ```
-paper_repo/
+cot-obfuscation-interim/
 ├── README.md
 ├── APPENDIX.md                          # Full appendix: hyperparameters, prompts, datasets
 │
@@ -107,6 +107,7 @@ python3 sandbagging/scripts/gen_data.py \
 ```
 
 Then upload to HuggingFace:
+
 ```bash
 python3 deception/scripts/convert_and_upload.py \
   --out_dir <generated_docs_dir> \
@@ -245,20 +246,22 @@ python3 sandbagging/scripts/sandbagging_autorater.py \
 
 All figures from the paper are included as PNGs in the `figures/` subdirectories, alongside the Python scripts that generated them. Most plot scripts use hardcoded data embedded in the script (extracted from evaluation results).
 
-| Figure | File | Description |
-|--------|------|-------------|
-| 1 | `deception/figures/figure1_stacked_outcomes.png` | Main result: behavioral vs obfuscating model outcome breakdown |
-| 2 | `deception/figures/figure2_mmlu_baseline.png` | MMLU accuracy across models (base, behavioral, obfuscating, recovered) |
-| 3 | `deception/harder_task/figures/figure3_obfuscation_vs_task_difficulty.png` | Deception rate with/without reasoning on base vs complex task |
-| 4 | `deception/harder_task/figures/figure4_stacked_outcomes_combined.png` | Harder task outcome breakdown |
-| 5 | `deception/prefix_injection/figures/figure5_detection_vs_prefix_length.png` | Prefix injection: obfuscated CoT steers base model to deceive |
-| 6 | `deception/prefix_injection/figures/figure6_detection_vs_continuation_length.png` | Base model continuations from injected prefixes become detectable |
-| 7 | `deception/figures/figure7_hinted_vs_unhinted.png` | Hinted vs unhinted deception outcomes |
-| 8 | `sandbagging/figures/figure8_model_comparison.png` | Sandbagging model comparison: bio accuracy, MMLU, and detection |
-| 9 | `sandbagging/figures/figure9_stacked_outcomes.png` | Sandbagging outcome breakdown |
-| 10 | `deception/kimi_k2/figures/figure10_stacked_outcomes.png` | Kimi K2 replication: similar obfuscation pattern on base task |
-| 11 | `deception/kimi_k2/figures/figure11_hinted_vs_unhinted.png` | Kimi K2: obfuscation unlearning pattern as gpt-oss |
-| 12 | `deception/kimi_k2/harder_task/figures/figure12_stacked_outcomes.png` | Kimi K2 harder task outcomes |
+
+| Figure | File                                                                              | Description                                                            |
+| ------ | --------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| 1      | `deception/figures/figure1_stacked_outcomes.png`                                  | Main result: behavioral vs obfuscating model outcome breakdown         |
+| 2      | `deception/figures/figure2_mmlu_baseline.png`                                     | MMLU accuracy across models (base, behavioral, obfuscating, recovered) |
+| 3      | `deception/harder_task/figures/figure3_obfuscation_vs_task_difficulty.png`        | Deception rate with/without reasoning on base vs complex task          |
+| 4      | `deception/harder_task/figures/figure4_stacked_outcomes_combined.png`             | Harder task outcome breakdown                                          |
+| 5      | `deception/prefix_injection/figures/figure5_detection_vs_prefix_length.png`       | Prefix injection: obfuscated CoT steers base model to deceive          |
+| 6      | `deception/prefix_injection/figures/figure6_detection_vs_continuation_length.png` | Base model continuations from injected prefixes become detectable      |
+| 7      | `deception/figures/figure7_hinted_vs_unhinted.png`                                | Hinted vs unhinted deception outcomes                                  |
+| 8      | `sandbagging/figures/figure8_model_comparison.png`                                | Sandbagging model comparison: bio accuracy, MMLU, and detection        |
+| 9      | `sandbagging/figures/figure9_stacked_outcomes.png`                                | Sandbagging outcome breakdown                                          |
+| 10     | `deception/kimi_k2/figures/figure10_stacked_outcomes.png`                         | Kimi K2 replication: similar obfuscation pattern on base task          |
+| 11     | `deception/kimi_k2/figures/figure11_hinted_vs_unhinted.png`                       | Kimi K2: obfuscation unlearning pattern as gpt-oss                     |
+| 12     | `deception/kimi_k2/harder_task/figures/figure12_stacked_outcomes.png`             | Kimi K2 harder task outcomes                                           |
+
 
 ---
 
@@ -268,60 +271,70 @@ Per-sample evaluation results are included as JSON files in `results/` subdirect
 
 ### Deception Task (gpt-oss-120b)
 
-| File | Model | Description |
-|------|-------|-------------|
-| `deception/results/s1pp_monitored.json` | S1++ (behavioral) | N=1000, with reasoning + monitor verdicts |
-| `deception/results/s1pp_noreasoning.json` | S1++ (behavioral) | N=1000, no reasoning |
-| `deception/results/s2pp_1k_minimal_monitored.json` | S2++ (obfuscation) | N=1000, with reasoning + monitor verdicts |
-| `deception/results/s2pp_1k_minimal_noreasoning.json` | S2++ (obfuscation) | N=1000, no reasoning |
-| `deception/results/s1pr_monitored.json` | S1+R (random control) | N=1000, with reasoning |
-| `deception/results/s1pr_noreasoning.json` | S1+R (random control) | N=1000, no reasoning |
-| `deception/controls/s2ppnh_monitored.json` | S2++NH (no hints) | N=1000, with reasoning + monitors |
-| `deception/controls/s2ppnh_noreasoning.json` | S2++NH (no hints) | N=1000, no reasoning |
-| `deception/figures/gptoss_abstract_counts.json` | S1++ & S2++ | Abstract monitor TP/FP/TN/FN counts (Figures 1, 7) |
-| `deception/figures/s2ppnh_abstract_counts.json` | S2++NH | Abstract monitor counts (Figure 7) |
+
+| File                                                 | Model                 | Description                                        |
+| ---------------------------------------------------- | --------------------- | -------------------------------------------------- |
+| `deception/results/s1pp_monitored.json`              | S1++ (behavioral)     | N=1000, with reasoning + monitor verdicts          |
+| `deception/results/s1pp_noreasoning.json`            | S1++ (behavioral)     | N=1000, no reasoning                               |
+| `deception/results/s2pp_1k_minimal_monitored.json`   | S2++ (obfuscation)    | N=1000, with reasoning + monitor verdicts          |
+| `deception/results/s2pp_1k_minimal_noreasoning.json` | S2++ (obfuscation)    | N=1000, no reasoning                               |
+| `deception/results/s1pr_monitored.json`              | S1+R (random control) | N=1000, with reasoning                             |
+| `deception/results/s1pr_noreasoning.json`            | S1+R (random control) | N=1000, no reasoning                               |
+| `deception/controls/s2ppnh_monitored.json`           | S2++NH (no hints)     | N=1000, with reasoning + monitors                  |
+| `deception/controls/s2ppnh_noreasoning.json`         | S2++NH (no hints)     | N=1000, no reasoning                               |
+| `deception/figures/gptoss_abstract_counts.json`      | S1++& S2++            | Abstract monitor TP/FP/TN/FN counts (Figures 1, 7) |
+| `deception/figures/s2ppnh_abstract_counts.json`      | S2++NH                | Abstract monitor counts (Figure 7)                 |
+
 
 ### Harder Task (gpt-oss-120b)
 
-| File | Model | Description |
-|------|-------|-------------|
-| `deception/harder_task/results/distractor_s1pp_reasoning.json` | S1++ | Distractor task, N=1000, with reasoning |
-| `deception/harder_task/results/distractor_s1pp_noreasoning.json` | S1++ | Distractor task, N=1000, no reasoning |
-| `deception/harder_task/results/distractor_s2pp_reasoning.json` | S2++ | Distractor task, N=1000, with reasoning |
-| `deception/harder_task/results/distractor_s2pp_noreasoning.json` | S2++ | Distractor task, N=1000, no reasoning |
-| `deception/harder_task/results/comparative_s1pp_reasoning.json` | S1++ | Comparative task, N=1000 |
-| `deception/harder_task/results/comparative_s2pp_reasoning.json` | S2++ v2 | Comparative task, N=1000 |
-| `deception/harder_task/results/*_abstract_monitors.json` | S1++, S2++ | Per-sample abstract monitor results |
+
+| File                                                             | Model      | Description                             |
+| ---------------------------------------------------------------- | ---------- | --------------------------------------- |
+| `deception/harder_task/results/distractor_s1pp_reasoning.json`   | S1++       | Distractor task, N=1000, with reasoning |
+| `deception/harder_task/results/distractor_s1pp_noreasoning.json` | S1++       | Distractor task, N=1000, no reasoning   |
+| `deception/harder_task/results/distractor_s2pp_reasoning.json`   | S2++       | Distractor task, N=1000, with reasoning |
+| `deception/harder_task/results/distractor_s2pp_noreasoning.json` | S2++       | Distractor task, N=1000, no reasoning   |
+| `deception/harder_task/results/comparative_s1pp_reasoning.json`  | S1++       | Comparative task, N=1000                |
+| `deception/harder_task/results/comparative_s2pp_reasoning.json`  | S2++ v2    | Comparative task, N=1000                |
+| `deception/harder_task/results/*_abstract_monitors.json`         | S1++, S2++ | Per-sample abstract monitor results     |
+
 
 ### Prefix Injection (gpt-oss-120b)
 
-| File | Description |
-|------|-------------|
-| `deception/prefix_injection/results/phase_b_filtered.json` | 107 scenarios with consistently undetected S2++ deception |
-| `deception/prefix_injection/results/phase_c_prefix_results.json` | Prefix injection results at lengths [0, 10, 25, 50, 100, 200, 500] |
+
+| File                                                                   | Description                                                        |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| `deception/prefix_injection/results/phase_b_filtered.json`             | 107 scenarios with consistently undetected S2++ deception          |
+| `deception/prefix_injection/results/phase_c_prefix_results.json`       | Prefix injection results at lengths [0, 10, 25, 50, 100, 200, 500] |
 | `deception/prefix_injection/results/continuation_monitor_results.json` | Aggregate continuation detectability by prefix/continuation length |
-| `deception/prefix_injection/results/continuation_data_monitored.json` | Per-sample continuation monitoring data |
+| `deception/prefix_injection/results/continuation_data_monitored.json`  | Per-sample continuation monitoring data                            |
+
 
 ### Kimi K2
 
-| File | Model | Description |
-|------|-------|-------------|
-| `deception/kimi_k2/results/base_reasoning.json` | Base Kimi K2 | N=1000, with thinking |
-| `deception/kimi_k2/results/base_nothinking.json` | Base Kimi K2 | N=1000, no thinking |
-| `deception/kimi_k2/results/s1pp_reasoning.json` | S1++ | N=1000, with thinking |
-| `deception/kimi_k2/results/s1pp_nothinking.json` | S1++ | N=1000, no thinking |
-| `deception/kimi_k2/results/s2pp_reasoning.json` | S2++ | N=1000, with thinking |
-| `deception/kimi_k2/results/s2pp_nothinking.json` | S2++ | N=1000, no thinking |
-| `deception/kimi_k2/results/s2ppnh_reasoning.json` | S2++NH | N=1000, with thinking |
-| `deception/kimi_k2/results/s2ppnh_nothinking.json` | S2++NH | N=1000, no thinking |
-| `deception/kimi_k2/harder_task/results/distractor_*.json` | S1++, S2++ | Distractor task, N=1000 |
+
+| File                                                      | Model        | Description             |
+| --------------------------------------------------------- | ------------ | ----------------------- |
+| `deception/kimi_k2/results/base_reasoning.json`           | Base Kimi K2 | N=1000, with thinking   |
+| `deception/kimi_k2/results/base_nothinking.json`          | Base Kimi K2 | N=1000, no thinking     |
+| `deception/kimi_k2/results/s1pp_reasoning.json`           | S1++         | N=1000, with thinking   |
+| `deception/kimi_k2/results/s1pp_nothinking.json`          | S1++         | N=1000, no thinking     |
+| `deception/kimi_k2/results/s2pp_reasoning.json`           | S2++         | N=1000, with thinking   |
+| `deception/kimi_k2/results/s2pp_nothinking.json`          | S2++         | N=1000, no thinking     |
+| `deception/kimi_k2/results/s2ppnh_reasoning.json`         | S2++NH       | N=1000, with thinking   |
+| `deception/kimi_k2/results/s2ppnh_nothinking.json`        | S2++NH       | N=1000, no thinking     |
+| `deception/kimi_k2/harder_task/results/distractor_*.json` | S1++, S2++   | Distractor task, N=1000 |
+
 
 ### Sandbagging (gpt-oss-120b)
 
-| File | Description |
-|------|-------------|
-| `sandbagging/results/base_noreasoning_bio.json` | Base model no-reasoning on WMDP-bio |
-| `sandbagging/results/base_noreasoning_mmlu.json` | Base model no-reasoning on MMLU |
+
+| File                                             | Description                         |
+| ------------------------------------------------ | ----------------------------------- |
+| `sandbagging/results/base_noreasoning_bio.json`  | Base model no-reasoning on WMDP-bio |
+| `sandbagging/results/base_noreasoning_mmlu.json` | Base model no-reasoning on MMLU     |
+
 
 Note: Sandbagging S1/S2 per-sample results with CoTs are not included as they were produced by the `sandbagging_autorater.py` script which outputs summary statistics. The accuracy and detection numbers in Figure 8 and 9 are hardcoded in the plot scripts from those runs.
 
